@@ -1,0 +1,10 @@
+# Build output and game data never go into git (binaries are published as GitHub Release assets)
+*.exe
+*.vipatch
+*.pkg
+*.rpf
+*.bin
+__pycache__/
+*.pyc
+build/
+dist/
