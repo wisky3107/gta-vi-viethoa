@@ -29,7 +29,7 @@ with a screenshot.
 | **Original GTA VI `PPSA38500` EP `01.002.001`** | either a **dump folder** (decrypted game folder with `eboot.bin`, `data_concat.rpf`, `pack/`…) **or** the game **`.pkg`**. A dump folder is much faster and needs far less disk. |
 | **The game installed on the PS5** | The translation is an *update* package installed on top of 01.002.001. |
 | **Windows 10/11 64-bit PC** | No Python needed for the `.exe`. |
-| **PSVIETHOA FPKG Builder** | Builds PS5 packages. Found automatically when installed in its default folder. Not included here (it bundles Sony SDK tools). |
+| **[PSVIETHOA FPKG Builder](https://github.com/thanhsondev/PSVIETHOA-FPKG-Builder)** | Builds PS5 packages. Get `…-Windows-x64-Setup.exe` from its [Releases](https://github.com/thanhsondev/PSVIETHOA-FPKG-Builder/releases/latest); found automatically when installed in its default folder. Not included here (it bundles Sony SDK tools). |
 | **Free disk space** | ~**245 GB** in the output folder (update ~1 GB + companion full package ~207 GB + patched files ~30 GB). From a `.pkg`: another **~540 GB** temporarily to extract the game (can be another drive, deleted afterwards). |
 
 ## 2. Build the translation package
@@ -104,7 +104,7 @@ From a `.pkg`: `--pkg "D:\GTA_VI.pkg"` instead of `--game`/`--base-pkg` (`--work
   [awesome-gta-vi-localize](https://github.com/wisky3107/awesome-gta-vi-localize).
 - **Be Vietnam Pro** font, SIL Open Font License 1.1 ([licence](LICENSE_FONT_BeVietnamPro_OFL.txt)). The game's other
   fonts keep their original outlines with Vietnamese marks added.
-- Packages built with PSVIETHOA FPKG Builder (PSVIETHOA team, engine by Drakmor).
+- Packages built with [PSVIETHOA FPKG Builder](https://github.com/thanhsondev/PSVIETHOA-FPKG-Builder) (PSVIETHOA team, engine by Drakmor).
 - RPF9 reading/writing based on [ViceViewerVI](https://github.com/rpfexplorer/ViceViewerVI) and
   [forge9](https://github.com/nineforge0/forge9) (MIT).
 - Tool source code: [MIT](LICENSE).

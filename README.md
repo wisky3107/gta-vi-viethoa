@@ -45,7 +45,7 @@ kèm ảnh chụp.
 | **Game gốc GTA VI `PPSA38500` EP `01.002.001`** | Một trong hai dạng: **thư mục dump** (thư mục game đã giải mã, có `eboot.bin`, `data_concat.rpf`, thư mục `pack`…) **hoặc** file **`.pkg`** của game. Có thư mục dump thì nhanh và tốn ít ổ đĩa hơn nhiều. |
 | **Game đã cài trên PS5** | Gói Việt hoá là bản *Update*, cài đè lên game gốc 01.002.001 đang có trên máy. |
 | **Máy tính Windows 10/11 (64-bit)** | Không cần cài Python khi dùng file `.exe`. |
-| **PSVIETHOA FPKG Builder** | Công cụ đóng gói `.pkg` cho PS5 của nhóm PSVIETHOA. Cài ở thư mục mặc định thì công cụ Việt hoá tự tìm thấy. Không đi kèm ở đây (có bộ công cụ SDK của Sony bên trong). |
+| **[PSVIETHOA FPKG Builder](https://github.com/thanhsondev/PSVIETHOA-FPKG-Builder)** | Công cụ đóng gói `.pkg` cho PS5 của nhóm PSVIETHOA. Tải file `…-Windows-x64-Setup.exe` ở [trang Releases](https://github.com/thanhsondev/PSVIETHOA-FPKG-Builder/releases/latest) và cài ở thư mục mặc định, công cụ Việt hoá sẽ tự tìm thấy. Không đi kèm ở đây (có bộ công cụ SDK của Sony bên trong). |
 | **Ổ cứng trống** | Thư mục xuất cần **~245 GB** (gói Update ~1 GB + gói đầy đủ đi kèm ~207 GB + file đã vá ~30 GB). Nếu nguồn là file `.pkg`: cần thêm **~540 GB** tạm để giải nén game (có thể chọn ổ khác, xong tự xoá). |
 
 ### Kiểm tra game của bạn có đúng bản không
@@ -146,7 +146,7 @@ Chọn thư mục xuất (và thư mục giải nén nếu dùng `.pkg`) ở ổ
 ghi gì.
 
 **"Chưa có fpkg-cli.exe".**
-Cài PSVIETHOA FPKG Builder rồi bấm **Chọn…** ở dòng *fpkg-cli.exe*.
+Cài [PSVIETHOA FPKG Builder](https://github.com/thanhsondev/PSVIETHOA-FPKG-Builder/releases/latest) (file `…-Windows-x64-Setup.exe`) rồi mở lại công cụ, hoặc bấm **Chọn…** ở dòng *fpkg-cli.exe*.
 
 **Windows Defender / trình diệt virus chặn file `.exe`.**
 File được đóng gói bằng PyInstaller nên đôi khi bị nhận nhầm. Bạn có thể dùng bản dòng lệnh (mục 8) với mã nguồn
@@ -200,7 +200,7 @@ PyInstaller).
 - Font **Be Vietnam Pro** © 2021 The Be Vietnam Pro Project Authors, SIL Open Font License 1.1
   ([LICENSE_FONT_BeVietnamPro_OFL.txt](LICENSE_FONT_BeVietnamPro_OFL.txt)). Các font khác của game giữ nguyên nét
   gốc, chỉ ghép thêm dấu tiếng Việt.
-- Đóng gói pkg: PSVIETHOA FPKG Builder (nhóm PSVIETHOA, engine của Drakmor).
+- Đóng gói pkg: [PSVIETHOA FPKG Builder](https://github.com/thanhsondev/PSVIETHOA-FPKG-Builder) (nhóm PSVIETHOA, engine của Drakmor).
 - Đọc/ghi RPF9: dựa trên [ViceViewerVI](https://github.com/rpfexplorer/ViceViewerVI) và
   [forge9](https://github.com/nineforge0/forge9) (MIT).
 - Mã nguồn công cụ: [MIT](LICENSE).
