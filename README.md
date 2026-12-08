@@ -23,6 +23,48 @@ kèm ảnh chụp.
 
 ---
 
+## ⚡ Cách nhanh — 5 bước
+
+Dành cho người chỉ muốn chơi bản Việt. Cần: PS5 đã jailbreak cài được fPKG, game gốc **EP1004 01.002.001**
+(file `.pkg` hoặc thư mục dump) trên máy tính Windows, và ổ cứng trống **~245 GB** (thêm ~540 GB nếu chỉ có file
+`.pkg`, xem [mục 1](#1-bạn-cần-chuẩn-bị-gì)).
+
+**Bước 1 — Cài công cụ đóng gói.** Tải `…-Windows-x64-Setup.exe` của
+[PSVIETHOA FPKG Builder](https://github.com/thanhsondev/PSVIETHOA-FPKG-Builder/releases/latest), cài vào thư mục
+mặc định (bấm Next đến hết).
+
+**Bước 2 — Tải công cụ Việt hoá.** Tải `GTA6_VIETHOA_01.025.000.exe` ở
+[Releases](https://github.com/wisky3107/gta-vi-viethoa/releases/latest) rồi mở lên. Windows hiện *"Windows
+protected your PC"* thì bấm **More info → Run anyway** (xem [mục 6](#6-câu-hỏi-thường-gặp-và-lỗi) nếu bị chặn hẳn).
+
+**Bước 3 — Tạo gói Việt hoá.** Làm theo số trên hình:
+
+![Các bước trong công cụ](docs/images/gui_steps.png)
+
+| Số | Làm gì |
+| --- | --- |
+| ① | **File .pkg…** → chọn file `.pkg` game gốc, *hoặc* **Thư mục dump…** → chọn thư mục game có `eboot.bin`. |
+| ② | **Chọn…** thư mục xuất, đặt ở ổ còn trống ≥ 245 GB. Lần cập nhật sau chọn lại đúng thư mục này. |
+| ③ | Chỉ khi chọn *thư mục dump* ở ①: chọn file `.pkg` game gốc. (Chọn file `.pkg` ở ① thì ô này bị mờ, bỏ qua; nếu ổ của thư mục xuất không còn thêm ~540 GB, chọn **Thư mục giải nén** ở ổ khác.) |
+| ④ | Kiểm tra ô `fpkg-cli.exe` đã có đường dẫn (thường tự điền sau Bước 1). |
+| ⑤ | **Kiểm tra game gốc** → đợi vài giây, cả 4 dòng phải ghi **bản gốc 01.002.001**. |
+| ⑥ | **Xuất gói Update** → **OK**, chờ 15–40 phút cho tới khi thanh tiến độ chạy hết và công cụ báo hoàn tất. |
+
+**Bước 4 — Cài lên PS5.** Trong `<thư mục xuất>\pkg_01.025.000\` lấy file
+`UPDATE_EP1004-PPSA38500_00-GRANDTHEFTAUTO00-A0125-V0125.pkg` (~1 GB), chép sang PS5 và cài như mọi fPKG
+(USB / PKG Manager…). Game gốc 01.002.001 phải đang có trên máy.
+
+**Bước 5 — Khởi động lại PS5**, vào game → **Settings → Language → English**. Xong, chữ hiện tiếng Việt.
+
+Giữ nguyên thư mục xuất (nhất là file `.remastered.pkg`) để lần có bản Việt hoá mới chỉ cần xuất gói cập nhật
+nhỏ. Gặp lỗi? Xem [mục 6](#6-câu-hỏi-thường-gặp-và-lỗi). Các mục bên dưới giải thích chi tiết từng bước.
+
+> **Vì sao không có sẵn file `.pkg` để tải?** Gói `.pkg` chứa file game của Rockstar (file chạy `eboot.bin` và dữ
+> liệu game), không được phép phát tán. Bộ Việt hoá ở đây chỉ chứa *phần khác biệt*; công cụ ghép phần đó vào game
+> gốc của chính bạn ngay trên máy bạn.
+
+---
+
 ## Mục lục
 
 1. [Bạn cần chuẩn bị gì](#1-bạn-cần-chuẩn-bị-gì)
@@ -141,16 +183,48 @@ của 4 file này nếu muốn gỡ.
 Game của bạn khác version hoặc khu vực, hoặc file đã bị sửa (ví dụ đã vá Việt hoá rồi). Bản vá này chỉ dành cho
 EP1004 01.002.001.
 
+**Làm sao biết mình có đúng bản game? / Chọn nhầm bản.**
+Bấm **Kiểm tra game gốc**: dòng `param.json` cho biết bản bạn đang có. Phải là `EP1004-PPSA38500_00-…` (bản EU) và
+`version 01.002.001`. Những trường hợp hay nhầm:
+- bản US (`UP…`) hoặc Asia (`HP…`), hoặc version khác (ví dụ đã gộp bản cập nhật 01.003 vào dump) → bản vá này
+  không dùng được, phải chờ bản vá cho đúng bản đó;
+- chọn nhầm thư mục `game\` trong thư mục xuất, hoặc dump đã vá thẳng → các dòng báo **ĐÃ Việt hoá** thay vì
+  bản gốc; hãy chọn game gốc;
+- ô **Gói gốc .pkg** phải là gói **game** 01.002.001, không phải gói Update hay gói Việt hoá đã xuất.
+
 **"Không đủ chỗ trống ở ổ …".**
-Chọn thư mục xuất (và thư mục giải nén nếu dùng `.pkg`) ở ổ còn trống đủ. Công cụ kiểm tra trước khi chạy nên chưa
-ghi gì.
+Công cụ kiểm tra trước khi chạy nên chưa ghi gì. Cách xử lý:
+- Chọn thư mục xuất ở ổ khác còn trống ≥ 245 GB.
+- Chỉ có file `.pkg`: công cụ phải giải nén cả game (~540 GB) vì gói đi kèm `.remastered.pkg` là gói đầy đủ.
+  Chọn **Thư mục giải nén** ở một ổ khác (thư mục xuất và thư mục giải nén có thể ở 2 ổ khác nhau). Bản giải nén
+  tự xoá khi xong, trừ khi tick **Giữ lại**.
+- Có thư mục dump thì dùng dump: không cần ~540 GB giải nén.
+- Sau khi đã cài gói Update lên PS5, có thể xoá `<thư mục xuất>\game\` (~30 GB). Lần sau công cụ tự tạo lại.
+- `….remastered.pkg` (~207 GB) chỉ dùng làm mốc cho lần cập nhật sau. Xoá nó thì lần sau phải xuất lại như lần đầu
+  (chọn lại Gói gốc .pkg) và **gỡ bản Update Việt hoá cũ trên PS5** trước khi cài gói mới.
+
+**Xuất bị dừng giữa chừng (bấm Huỷ, mất điện, đầy ổ).**
+Mở lại công cụ, chọn đúng như cũ và bấm **Xuất gói Update** lần nữa. File làm dở bị xoá và làm lại.
 
 **"Chưa có fpkg-cli.exe".**
 Cài [PSVIETHOA FPKG Builder](https://github.com/thanhsondev/PSVIETHOA-FPKG-Builder/releases/latest) (file `…-Windows-x64-Setup.exe`) rồi mở lại công cụ, hoặc bấm **Chọn…** ở dòng *fpkg-cli.exe*.
 
-**Windows Defender / trình diệt virus chặn file `.exe`.**
-File được đóng gói bằng PyInstaller nên đôi khi bị nhận nhầm. Bạn có thể dùng bản dòng lệnh (mục 8) với mã nguồn
-Python trong thư mục [`src/`](src) thay cho `.exe`.
+**Windows chặn hoặc xoá file `.exe`.**
+File chưa được ký số và đóng gói bằng PyInstaller nên đôi khi bị nhận nhầm là virus.
+1. *"Windows protected your PC"* (SmartScreen): bấm **More info → Run anyway**.
+2. Defender xoá hoặc cách ly file: trước hết kiểm tra file đúng là bản trên trang này. Mở Command Prompt ở thư mục
+   chứa file và chạy
+   ```bat
+   certutil -hashfile GTA6_VIETHOA_01.025.000.exe SHA256
+   ```
+   So kết quả với dòng tương ứng trong `SHA256SUMS.txt` ở [Releases](https://github.com/wisky3107/gta-vi-viethoa/releases/latest).
+   Khớp thì vào **Windows Security → Virus & threat protection → Protection history**, chọn mục đã chặn →
+   **Actions → Restore / Allow**. Không khớp thì **đừng chạy**, tải lại từ trang Releases.
+3. Không muốn dùng `.exe`: dùng bản dòng lệnh (mục 8) với mã nguồn Python trong thư mục [`src/`](src).
+
+**PS5 không cài được gói Update.**
+Game gốc 01.002.001 phải đang được cài. Nếu máy đã có một bản Update khác của game (bản cập nhật chính thức, hoặc
+gói Việt hoá tạo từ nơi khác), hãy xoá bản Update đó trước rồi cài lại.
 
 **Vào game bị văng / "Something went wrong".**
 Restart PS5 rồi thử lại. Kiểm tra đã cài đúng gói `UPDATE_…` lên game gốc 01.002.001. Vẫn lỗi thì mở Issue kèm

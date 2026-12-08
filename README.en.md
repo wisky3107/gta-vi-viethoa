@@ -21,6 +21,38 @@ The translation was made with AI models (with automatic checks for game tags, ch
 and has not been fully proofread. Please report wrong lines in [Issues](https://github.com/wisky3107/gta-vi-viethoa/issues)
 with a screenshot.
 
+## ⚡ Quick start — 5 steps
+
+You need a jailbroken PS5 that installs fPKGs, the original game **EP1004 01.002.001** (`.pkg` or dump folder) on a
+Windows PC, and **~245 GB** free (plus ~540 GB if you only have the `.pkg`, see [section 1](#1-what-you-need)).
+
+1. **Install the packager**: `…-Windows-x64-Setup.exe` from
+   [PSVIETHOA FPKG Builder](https://github.com/thanhsondev/PSVIETHOA-FPKG-Builder/releases/latest), default folder.
+2. **Get the tool**: download `GTA6_VIETHOA_01.025.000.exe` from
+   [Releases](https://github.com/wisky3107/gta-vi-viethoa/releases/latest) and run it (*More info → Run anyway* if
+   SmartScreen appears; see [section 6](#6-problems) if it is blocked).
+3. **Build the package**, following the numbers:
+
+   ![Steps in the tool](docs/images/gui_steps.png)
+
+   | # | What to do |
+   | --- | --- |
+   | ① | **File .pkg…** → the original game `.pkg`, *or* **Thư mục dump…** → the game folder with `eboot.bin`. |
+   | ② | **Chọn…** an output folder on a drive with ≥ 245 GB free. Reuse it for future versions. |
+   | ③ | Dump folder in ① only: pick the original game `.pkg`. (With a `.pkg` in ① this is greyed out; if the output drive lacks another ~540 GB, set **Thư mục giải nén** to another drive.) |
+   | ④ | Check that `fpkg-cli.exe` has a path (filled in automatically after step 1). |
+   | ⑤ | **Kiểm tra game gốc** (check) → all 4 lines must say **bản gốc 01.002.001** (original). |
+   | ⑥ | **Xuất gói Update** (export) → **OK**, wait 15–40 min until the progress bar finishes. |
+4. **Install**: copy `<output>\pkg_01.025.000\UPDATE_EP1004-PPSA38500_00-GRANDTHEFTAUTO00-A0125-V0125.pkg` (~1 GB)
+   to the PS5 and install it like any fPKG, on top of the original 01.002.001.
+5. **Restart the PS5**, start the game, **Settings → Language → English**.
+
+Keep the output folder (especially the `.remastered.pkg`) so future versions only need a small update.
+
+> **Why is there no ready-made `.pkg` to download?** The package contains Rockstar's game files (the `eboot.bin`
+> executable and game data), which may not be redistributed. This project ships only the *difference*; the tool
+> applies it to your own copy on your own PC.
+
 ## 1. What you need
 
 | Need | Notes |
@@ -75,10 +107,28 @@ files from `<output>\game\` over the game folder (`eboot.bin`, `data_concat.rpf`
 
 ## 6. Problems
 
-- **"không nhận ra" / not recognised**: different version/region, or the files were already modified.
-- **Not enough space**: pick folders on drives with enough space; nothing has been written yet.
-- **Antivirus flags the `.exe`**: PyInstaller executables are sometimes misdetected; use the command-line version
-  (section 7) with the Python source in [`src/`](src).
+- **"không nhận ra" / not recognised, or wrong game version**: press **Kiểm tra game gốc**; the `param.json` line
+  must read `EP1004-PPSA38500_00-…` and `version 01.002.001`. US (`UP…`), Asia (`HP…`) or other versions (e.g. a
+  dump merged with update 01.003) are not supported. Lines saying **ĐÃ Việt hoá** mean you picked already-patched
+  files (e.g. the `game\` folder inside the output folder) instead of the original. The **Gói gốc .pkg** box needs
+  the 01.002.001 *game* package, not an update package.
+- **Not enough space**: nothing has been written yet. Use an output folder on a bigger drive; with only a `.pkg`, put
+  **Thư mục giải nén** (extraction folder, ~540 GB, deleted afterwards) on another drive, or use a dump folder
+  instead. After installing you may delete `<output>\game\` (~30 GB). Deleting the `.remastered.pkg` (~207 GB)
+  means the next version is built like the first one, and you must remove the old Vietnamese update on the PS5
+  before installing the new one.
+- **Export interrupted** (cancel, power cut, disk full): run it again with the same choices; partial files are
+  removed and redone.
+- **Windows blocks or deletes the `.exe`** (it is unsigned and built with PyInstaller, which antivirus tools
+  sometimes misdetect):
+  1. SmartScreen: **More info → Run anyway**.
+  2. Defender quarantined it: first verify it with `certutil -hashfile GTA6_VIETHOA_01.025.000.exe SHA256` and
+     compare with `SHA256SUMS.txt` on the [Releases](https://github.com/wisky3107/gta-vi-viethoa/releases/latest)
+     page. If it matches: **Windows Security → Virus & threat protection → Protection history → Actions →
+     Restore / Allow**. If not, do not run it; download it again.
+  3. Or use the command-line version (section 7) with the Python source in [`src/`](src).
+- **The PS5 refuses the update package**: the original 01.002.001 must be installed. Remove any other update of the
+  game (official, or a translation package made elsewhere) first.
 - **Crash on start**: restart the PS5, check that the update was installed on 01.002.001, then open an Issue with a
   screenshot.
 - **Text still in English**: set the in-game language to English and restart the game.
